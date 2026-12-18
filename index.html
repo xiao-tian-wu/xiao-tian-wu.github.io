@@ -12,7 +12,7 @@
     <link rel="canonical" href="https://xiao-tian-wu.github.io/" />
     <link rel="icon" href="./favicon-m.png" type="image/png" sizes="512x512" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" sizes="180x180" />
-    <link rel="stylesheet" href="./styles.css?v=20261218-views" />
+    <link rel="stylesheet" href="./styles.css?v=20261204-fonts" />
     <title>Xiaotian Wu — Academic Homepage</title>
   </head>
   <body>
@@ -102,34 +102,6 @@
             </li>
           </ol>
       </section>
-      <footer class="page-views">
-        <a href="https://hits.sh/xiao-tian-wu.github.io/" rel="noreferrer">Page views</a>
-        <script>
-          (async () => {
-            if (location.protocol !== "https:") return;
-            const link = document.querySelector(".page-views a");
-            const nav = performance.getEntriesByType("navigation")[0];
-            const revisit = nav ? nav.type !== "navigate" : performance.navigation?.type !== 0;
-            const badge = new Image();
-            badge.alt = "Page views";
-            badge.height = 20;
-            badge.referrerPolicy = "no-referrer";
-            badge.onload = () => link.replaceChildren(badge);
-            try {
-              await navigator.serviceWorker.register("./views-worker.js");
-              await navigator.serviceWorker.ready;
-              if (!navigator.serviceWorker.controller) {
-                await new Promise(resolve => navigator.serviceWorker.addEventListener(
-                  "controllerchange", resolve, { once: true }
-                ));
-              }
-              badge.src = revisit ? "./views.svg?cached" : "./views.svg";
-            } catch {
-              if (!revisit) badge.src = "https://hits.sh/xiao-tian-wu.github.io.svg?style=flat-square&label=Page%20views&color=31564a&labelColor=616c65";
-            }
-          })();
-        </script>
-      </footer>
     </main>
   </body>
 </html>
