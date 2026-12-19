@@ -2,6 +2,24 @@
   if (location.origin !== 'https://xiao-tian-wu.github.io') return;
   const api = 'https://xiaotian-paper-downloads.paper-downloads.workers.dev';
   const options = { credentials: 'omit', referrerPolicy: 'no-referrer' };
+  function displayViews() {
+    const nav = performance.getEntriesByType('navigation')[0];
+    const method = (nav ? nav.type === 'navigate' : performance.navigation?.type === 0) ? 'POST' : 'GET';
+    fetch(api + '/views', { ...options, method }).then(async response => {
+      if (!response.ok) return;
+      const { total, today } = await response.json();
+      if (![total, today].every(Number.isSafeInteger)) return;
+      const footer = document.getElementById('site-views');
+      footer.textContent = total.toLocaleString('en-US') + ' total views · ' +
+        today.toLocaleString('en-US') + ' views today';
+      footer.hidden = false;
+    }).catch(() => {});
+  }
+  if (document.prerendering) {
+    document.addEventListener('prerenderingchange', displayViews, { once: true });
+  } else {
+    displayViews();
+  }
   const counters = new Map();
   const recent = new Map();
   function show(id, total) {
