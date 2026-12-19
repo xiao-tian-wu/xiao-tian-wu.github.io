@@ -40,6 +40,7 @@ section { margin-top: 32px; }
 .publication-list li > a:hover { color: #98613e; }
 .publication-list span { display: block; margin-top: 3px; font-size: 15px; line-height: 1.4; color: #616c65; }
 .paper-link { white-space: nowrap; }
+.download-count { font-size: inherit; white-space: nowrap; font-variant-numeric: tabular-nums; }
 section, #contact { scroll-margin-top: 24px; }
 @media (max-width: 600px) {
   main { padding: 28px 23px; }
@@ -49,6 +50,7 @@ section, #contact { scroll-margin-top: 24px; }
   .publication-list li { padding-left: 3px; }
 }
 @media print {
+  .download-count { display: none; }
   main { max-width: none; padding: 0; }
   :root { background: #fff; }
   body { font-size: 11pt; }
